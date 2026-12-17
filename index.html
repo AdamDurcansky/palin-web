@@ -75,22 +75,12 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 11px;
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: 0.08em;
-      color: var(--navy);
+      flex: 0 0 auto;
     }
-    .logo-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 4px;
-      background: var(--amber);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
-      letter-spacing: -0.04em;
+    .logo img {
+      display: block;
+      width: 138px;
+      height: auto;
     }
     .nav-links {
       display: flex;
@@ -545,6 +535,7 @@
       .nav-actions { margin-left: auto; }
       .nav-actions .btn { padding: 10px 12px; font-size: 0.76rem; white-space: nowrap; }
       .nav-toggle { padding: 8px 10px; font-size: 0.82rem; }
+      .logo img { width: 116px; }
       .hero { padding: 56px 0 62px; }
       .hero h1 { font-size: clamp(2.7rem, 12vw, 4rem); }
       .hero-visual { min-height: 300px; padding: 20px; }
@@ -570,8 +561,7 @@
   <header>
     <div class="container nav">
       <a href="#" class="logo">
-        <span class="logo-icon">P</span>
-        <span>PALIN</span>
+        <img src="assets/palin-logo.svg" alt="Palin s. r. o." width="138" height="62" />
       </a>
       <nav class="nav-links" id="primary-navigation">
         <a href="#sluzby">Služby</a>
