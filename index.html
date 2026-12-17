@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palin – Stěhování, rozvoz zboží, vynáška nábytku a vyklízení</title>
+  <meta name="description" content="Spolehlivé stěhování bytů a firem, rozvoz zboží, vynáška nábytku, odvoz a vyklízení prostor. Rychlá domluva a férové ceny." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.palin.cz/" />
+
+  <!-- Open Graph pro sdílení na sítích -->
+  <meta property="og:title" content="Palin – Stěhování, rozvoz a vyklízení" />
+  <meta property="og:description" content="Kompletní stěhovací služby, rozvoz zboží, vynáška nábytku a vyklízení prostor. Nezávazná poptávka online." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.palin.cz/" />
+
+  <!-- Strukturovaná data pro Google SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MovingCompany",
+    "name": "Palin",
+    "url": "https://www.palin.cz",
+    "telephone": "+420777000000",
+    "email": "info@palin.cz",
+    "areaServed": "CZ",
+    "description": "Stěhování bytů, domů a firem, rozvoz zboží, vynáška nábytku, odvoz a vyklízení prostor."
+  }
+  </script>
+
+  <style>
+    :root {
+      --navy: #0f2342;
+      --navy-light: #1a3560;
+      --amber: #f59e0b;
+      --amber-hover: #d97706;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 35, 66, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+    }
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--amber);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--navy);
+    }
+    .nav-links a:hover { color: var(--amber-hover); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-phone {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--amber);
+      color: var(--navy);
+    }
+    .btn-primary:hover {
+      background: var(--amber-hover);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid rgba(255,255,255,0.35);
+      color: #fff;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 80px 0 90px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .hero-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+    .hero-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .hero-card h3 {
+      margin-bottom: 16px;
+      color: #fcd34d;
+      font-size: 1.15rem;
+    }
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: #f1f5f9;
+    }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+    .section-tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--muted); }
+
+    /* Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      color: var(--navy);
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+    }
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--amber);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+    }
+    .step-card h3 { color: var(--navy); margin-bottom: 6px; font-size: 1.05rem; }
+    .step-card p { color: var(--muted); font-size: 0.9rem; }
+
+    /* Calculator */
+    .calc-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .calc-controls { display: grid; gap: 18px; }
+    .calc-result {
+      background: var(--navy);
+      color: #fff;
+      padding: 28px;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+    .calc-result small { color: #cbd5e1; display: block; margin-bottom: 6px; }
+    .calc-price {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+    .calc-note { font-size: 0.82rem; color: #94a3b8; margin-bottom: 18px; }
+
+    /* FAQ */
+    .faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 18px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 22px 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .contact-info {
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .contact-info h3 { font-size: 1.35rem; margin-bottom: 8px; }
+    .contact-info > p { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 24px; }
+    .info-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+    .info-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.1);
+      color: var(--amber);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .info-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+    .info-val { font-weight: 700; font-size: 0.98rem; }
+    .placeholder-note {
+      margin-top: 20px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      font-size: 0.82rem;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group { display: grid; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--amber);
+      border-color: var(--amber);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .form-status.ok { display: block; background: #dcfce7; color: #166534; }
+    .form-status.err { display: block; background: #fee2e2; color: #991b1b; }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 32px 0;
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .calc-box, .contact-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .grid-3, .steps-grid, .form-grid { grid-template-columns: 1fr; }
+      .nav-phone { display: none; }
+      .hero { padding: 56px 0 64px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigace -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-icon">🚚</span>
+        <span>PALIN</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#sluzby">Služby</a>
+        <a href="#jak-to-funguje">Jak to funguje</a>
+        <a href="#cenik">Ceník</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:+420777000000" class="nav-phone">📞 +420 777 000 000</a>
+        <a href="#kontakt" class="btn btn-primary">Nezávazná poptávka</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Spolehlivé stěhování & doprava</span>
+        <h1>Stěhování, rozvoz zboží i vyklízení bez starostí</h1>
+        <p>Postaráme se o bezpečný přesun vašeho bytu, kanceláře nebo jednotlivého nábytku. Přijedeme na čas, naložíme, vyneseme do patra a vše vyřídíme rychle a férově.</p>
+        <div class="hero-btns">
+          <a href="#kontakt" class="btn btn-primary">Získat nezávaznou cenu</a>
+          <a href="#cenik" class="btn btn-outline">Orientační kalkulačka</a>
+        </div>
+        <div class="hero-features">
+          <span>✔ Férové ceny předem</span>
+          <span>✔ Víkendy i svátky dle dohody</span>
+          <span>✔ Opatrná manipulace</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Co pro vás zajistíme?</h3>
+        <ul>
+          <li>📦 Kompletní stěhování bytů, domů a firem</li>
+          <li>🚐 Rozvoz zboží z obchodů a e-shopů</li>
+          <li>🛋️ Vynáška těžkého nábytku do pater</li>
+          <li>🗑️ Vyklízení sklepů, půd, garáží a pozůstalostí</li>
+          <li>♻️ Odvoz starého nábytku k ekologické likvidaci</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Služby -->
+  <section id="sluzby">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Naše služby</span>
+        <h2>Vše kolem přesunu a vyklízení na jednom místě</h2>
+        <p>Ať už potřebujete přestěhovat celý byt nebo jen dovézt novou sedačku z obchodu, jsme tu pro vás.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🏠</div>
+          <h3>Stěhování bytů, domů a firem</h3>
+          <p>Kompletní stěhování včetně zabezpečení nábytku proti poškození, naložení, převozu a vyložení na novém místě.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🚚</div>
+          <h3>Rozvoz zboží</h3>
+          <p>Rychlá a spolehlivá přeprava zboží ze stavebnin, prodejen nábytku či skladů přímo až před vaše dveře.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛋️</div>
+          <h3>Vynáška nábytku</h3>
+          <p>Nemáte výtah? Žádný problém. Bezpečně vyneseme skříně, gauče, pračky i další těžké kusy do jakéhokoli patra.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧹</div>
+          <h3>Vyklízení prostor</h3>
+          <p>Vyklidíme sklepy, půdy, garáže, byty po nájemnících nebo celé objekty před rekonstrukcí či prodejem.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">♻️</div>
+          <h3>Odvoz a likvidace</h3>
+          <p>Postaráme se o odvoz starého nábytku, spotřebičů a nepotřebných věcí na sběrný dvůr či k likvidaci.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">✨</div>
+          <h3>Doplňkové služby</h3>
+          <p>Po dohodě zajistíme také základní montáž/demontáž nábytku nebo úklid prostor po vyklizení.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jak to funguje -->
+  <section id="jak-to-funguje" style="background: #f1f5f9;">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Postup</span>
+        <h2>Jak celá zakázka probíhá</h2>
+        <p>Jednoduchý postup bez zbytečného papírování a skrytých poplatků.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Poptávka</h3>
+          <p>Vyplníte krátký formulář níže nebo nám rovnou zavoláte.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Cena a termín</h3>
+          <p>Ozveme se vám s konkrétní cenovou nabídkou a domluvíme termín.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Realizace</h3>
+          <p>Přijedeme včas, vše bezpečně naložíme, převezeme či vyklidíme.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3>Hotovo</h3>
+          <p>Zkontrolujete výsledek a uhradíte předem domluvenou částku.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Orientační kalkulačka -->
+  <section id="cenik">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Ceník</span>
+        <h2>Orientační kalkulačka ceny</h2>
+        <p>Získejte rychlou představu o ceně (ukázkové sazby — před spuštěním nahradíte reálnými).</p>
+      </div>
+      <div class="calc-box">
+        <div class="calc-controls">
+          <div class="form-group">
+            <label for="calc-service">Typ služby</label>
+            <select id="calc-service">
+              <option value="900">Stěhování (dodávka + 2 pracovníci)</option>
+              <option value="650">Rozvoz zboží (dodávka + řidič)</option>
+              <option value="750">Vynáška nábytku / těžkých břemen</option>
+              <option value="850">Vyklízení prostor a odvoz</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="calc-hours">Odhadovaný počet hodin: <strong id="hours-val">2 hod.</strong></label>
+            <input type="range" id="calc-hours" min="1" max="10" value="2" />
+          </div>
+          <div class="form-group">
+            <label for="calc-km">Vzdálenost celkem (km): <strong id="km-val">15 km</strong></label>
+            <input type="range" id="calc-km" min="0" max="200" step="5" value="15" />
+          </div>
+        </div>
+        <div class="calc-result">
+          <small>Orientační odhad</small>
+          <div class="calc-price" id="calc-total">2 070 Kč</div>
+          <div class="calc-note">Cena je orientační (18 Kč/km + hodinová sazba). Přesnou cenu vždy potvrdíme předem.</div>
+          <a href="#kontakt" class="btn btn-primary" style="width: 100%;">Poslat poptávku s tímto odhadem</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background: #f1f5f9;">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Časté dotazy</span>
+        <h2>Na co se zákazníci ptají nejčastěji</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button">Jak dlouho dopředu je potřeba stěhování objednat? <span>+</span></button>
+          <div class="faq-a">Ideálně několik dní předem, abychom vám mohli nabídnout přesně ten termín, který vám vyhovuje. V případě volné kapacity ale zvládneme i expresní odvoz či rozvoz tentýž den.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Stěhujete i o víkendech a bez výtahu? <span>+</span></button>
+          <div class="faq-a">Ano, po předchozí domluvě jezdíme i o víkendech a vynášku po schodech řešíme běžně. Stačí uvést patro a přibližnou velikost nábytku do poptávky.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Odvezete starý nábytek rovnou na sběrný dvůr? <span>+</span></button>
+          <div class="faq-a">Ano, v rámci vyklízení a odvozu zajistíme také přepravu starých věcí k ekologické likvidaci.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontakt a formulář -->
+  <section id="kontakt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Kontakt</span>
+        <h2>Pošlete nám nezávaznou poptávku</h2>
+        <p>Ozveme se vám co nejdříve s návrhem termínu a konkrétní ceny.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Rychlý kontakt</h3>
+          <p>Preferujete domluvu po telefonu? Zavolejte nám nebo napište zprávu — rádi poradíme.</p>
+
+          <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div>
+              <div class="info-label">Telefon (placeholder)</div>
+              <div class="info-val">+420 777 000 000</div>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">✉️</div>
+            <div>
+              <div class="info-label">E-mail (placeholder)</div>
+              <div class="info-val">info@palin.cz</div>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div>
+              <div class="info-label">Region působení (placeholder)</div>
+              <div class="info-val">Doplnit město a okolí / celá ČR</div>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">🏢</div>
+            <div>
+              <div class="info-label">IČO (placeholder)</div>
+              <div class="info-val">00000000</div>
+            </div>
+          </div>
+
+          <div class="placeholder-note">
+            ⚠️ Ukázkové kontaktní údaje — před spuštěním nahraďte reálnými.
+          </div>
+        </div>
+
+        <form class="form-card" id="inquiry-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Jméno a příjmení *</label>
+              <input id="name" name="name" type="text" placeholder="Např. Jan Novák" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Telefon *</label>
+              <input id="phone" name="phone" type="tel" placeholder="+420 777 123 456" required />
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" placeholder="vas@email.cz" />
+            </div>
+            <div class="form-group">
+              <label for="service">Typ služby</label>
+              <select id="service" name="service">
+                <option value="Stěhování bytů, domů a firem">Stěhování bytů, domů a firem</option>
+                <option value="Rozvoz zboží">Rozvoz zboží</option>
+                <option value="Vynáška nábytku">Vynáška nábytku</option>
+                <option value="Vyklízení prostor a odvoz">Vyklízení prostor a odvoz</option>
+                <option value="Jiná služba">Jiná služba</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="route">Odkud – Kam / místo realizace *</label>
+              <input id="route" name="route" type="text" placeholder="Např. Brno-střed – Královo Pole" required />
+            </div>
+            <div class="form-group">
+              <label for="date">Požadovaný termín</label>
+              <input id="date" name="date" type="date" />
+            </div>
+            <div class="form-group full">
+              <label for="note">Poznámka (patro, výtah, velikost bytu, co přesně převážíme)</label>
+              <textarea id="note" name="note" placeholder="Popište prosím krátce vaši zakázku..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 18px;">
+            Odeslat nezávaznou poptávku
+          </button>
+          <div id="form-status" class="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patička -->
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>PALIN</strong> – Stěhování, rozvoz zboží, vynáška nábytku a vyklízení</div>
+      <div>© <span id="year"></span> www.palin.cz</div>
+    </div>
+  </footer>
+
+  <script>
+    // Aktuální rok v patičce
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Kalkulačka
+    const serviceEl = document.getElementById('calc-service');
+    const hoursEl = document.getElementById('calc-hours');
+    const kmEl = document.getElementById('calc-km');
+    const hoursVal = document.getElementById('hours-val');
+    const kmVal = document.getElementById('km-val');
+    const totalEl = document.getElementById('calc-total');
+
+    function updateCalc() {
+      const rate = Number(serviceEl.value);
+      const hours = Number(hoursEl.value);
+      const km = Number(kmEl.value);
+      const total = rate * hours + km * 18;
+      hoursVal.textContent = hours + ' hod.';
+      kmVal.textContent = km + ' km';
+      totalEl.textContent = total.toLocaleString('cs-CZ') + ' Kč';
+    }
+    [serviceEl, hoursEl, kmEl].forEach(el => el.addEventListener('input', updateCalc));
+    updateCalc();
+
+    // FAQ akordeon
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        item.classList.toggle('open');
+        btn.querySelector('span').textContent = item.classList.contains('open') ? '−' : '+';
+      });
+    });
+
+    // Odeslání formuláře (sem později vložíš URL svého Google Apps Scriptu pro ukládání do Tabulky)
+    const SCRIPT_URL = ""; // např. "https://script.google.com/macros/s/.../exec"
+
+    document.getElementById('inquiry-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('form-status');
+      const formData = new FormData(e.target);
+
+      if (!SCRIPT_URL) {
+        statusEl.className = 'form-status ok';
+        statusEl.textContent = 'Demo režim: Formulář funguje. Po napojení SCRIPT_URL se poptávky odešlou přímo do Google Tabulky a na e-mail.';
+        e.target.reset();
+        return;
+      }
+
+      try {
+        await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: formData });
+        statusEl.className = 'form-status ok';
+        statusEl.textContent = 'Děkujeme! Vaše poptávka byla odeslána. Brzy se vám ozveme.';
+        e.target.reset();
+      } catch (err) {
+        statusEl.className = 'form-status err';
+        statusEl.textContent = 'Poptávku se nepodařilo odeslat. Zavolejte nám prosím přímo na uvedené číslo.';
+      }
+    });
+  </script>
+</body>
+</html>
